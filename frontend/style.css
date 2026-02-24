@@ -359,3 +359,23 @@ button:hover {
     background-color: #f4ecd8;
     color: var(--ink);
 }
+
+.history-card {
+    border-left: 5px solid var(--sepia);
+    opacity: 0.9;
+    position: relative;
+    overflow: hidden;
+}
+
+.feed-watermark {
+    position: absolute;
+    top: 10px;
+    right: -20px;
+    background: var(--sepia);
+    color: #f4ecd8;
+    padding: 2px 30px;
+    transform: rotate(45deg);
+    font-size: 0.7rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}

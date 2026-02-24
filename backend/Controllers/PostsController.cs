@@ -33,7 +33,15 @@ namespace WritersApp.Controllers
         public async Task<List<Post>> Get() => await _postService.GetAllAsync();
 
         [HttpGet("feed")]
-        public async Task<List<Post>> GetFeed() => await _postService.GetLatestFeedAsync();
+        [Authorize]
+        public async Task<IActionResult> GetFeed()
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (userId == null) return Unauthorized();
+
+            var feed = await _postService.GetLatestFeedAsync(userId);
+            return Ok(feed);
+        }
 
         [HttpGet("search")]
         public async Task<List<Post>> Search([FromQuery] string q) => await _postService.SearchAsync(q);

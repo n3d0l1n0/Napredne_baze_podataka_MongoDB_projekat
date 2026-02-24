@@ -30,8 +30,8 @@ namespace WritersApp.Services
         {
             return await _posts.Find(p => p.Tags.Contains(tag)).ToListAsync();
         }
-        public async Task<List<Post>> GetLatestFeedAsync() =>
-            await _latestCappedCollection.Find(_ => true).SortByDescending(p => p.CreatedAt).ToListAsync();
+        public async Task<List<Post>> GetLatestFeedAsync(string userId) =>
+            await _latestCappedCollection.Find(p => p.AuthorId == userId).SortByDescending(p => p.CreatedAt).ToListAsync();
 
         public async Task<List<Post>> SearchAsync(string keyword)
         {
@@ -58,13 +58,15 @@ namespace WritersApp.Services
             existingPost.IsAnonymous = postUpdates.IsAnonymous;
 
             await _posts.ReplaceOneAsync(p => p.Id == id, existingPost);
+            await _latestCappedCollection.ReplaceOneAsync(p => p.Id == id, existingPost);
             
             return true;
         }
 
-        public async Task RemoveAsync(string id) =>
+        public async Task RemoveAsync(string id) 
+        {
             await _posts.DeleteOneAsync(x => x.Id == id);
-
+        }
         public async Task IncrementLikesAsync(string id)
         {
             var update = Builders<Post>.Update.Inc(p => p.LikesCount, 1);
@@ -76,16 +78,19 @@ namespace WritersApp.Services
             var post = await _posts.Find(p => p.Id == postId).FirstOrDefaultAsync();
             if (post == null) return;
 
+            UpdateDefinition<Post> update;
+
             if (post.LikedByUsers.Contains(userId))
             {
-                var update = Builders<Post>.Update.Pull(p => p.LikedByUsers, userId);
-                await _posts.UpdateOneAsync(p => p.Id == postId, update);
+                update = Builders<Post>.Update.Pull(p => p.LikedByUsers, userId);
             }
             else
             {
-                var update = Builders<Post>.Update.AddToSet(p => p.LikedByUsers, userId);
-                await _posts.UpdateOneAsync(p => p.Id == postId, update);
+                update = Builders<Post>.Update.AddToSet(p => p.LikedByUsers, userId);
             }
+
+            await _posts.UpdateOneAsync(p => p.Id == postId, update);
+            await _latestCappedCollection.UpdateOneAsync(p => p.Id == postId, update);
         }
 
         //Komentari
@@ -94,6 +99,7 @@ namespace WritersApp.Services
             newComment.Id = ObjectId.GenerateNewId().ToString();
             var update = Builders<Post>.Update.Push(p => p.Comments, newComment);
             await _posts.UpdateOneAsync(p => p.Id == postId, update);
+            await _latestCappedCollection.UpdateOneAsync(p => p.Id == postId, update);
         }
 
         public async Task<bool> UpdateCommentAsync(string postId, string commentId, string userId, string newText)

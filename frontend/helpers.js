@@ -40,7 +40,7 @@ export const UIHelpers = {
         } else {
             const btnOk = document.createElement('button');
             btnOk.className = 'rustic-btn';
-            btnOk.textContent = "Razumem";
+            btnOk.textContent = "Ok";
             btnOk.onclick = () => overlay.remove();
             
             btnContainer.appendChild(btnOk);

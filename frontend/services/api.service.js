@@ -40,6 +40,17 @@ export const ApiService = {
         return res.json();
     },
 
+    async getLatestFeed() {
+        const token = this.getToken();
+        const res = await fetch(`${BASE_URL}/Posts/feed`, {
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        });
+        if (!res.ok) throw new Error("Neuspešno učitavanje arhive.");
+        return res.json();
+    },
+
     async getPostsByTag(tag) {
         const res = await fetch(`${BASE_URL}/Posts/tag/${tag}`);
         if (!res.ok) {

@@ -4,13 +4,14 @@ import { renderPostList } from './components/postList.js';
 import { renderProfile } from './components/profile.js';
 import { ApiService } from './services/api.service.js';
 import { UIHelpers } from './helpers.js';
+import { renderFeed } from './components/feedList.js';
 
 const app = document.getElementById('app');
 const nav = document.getElementById('main-nav');
 
 async function router() {
     const hash = window.location.hash || '#home';
-    
+    updateNav();
     app.replaceChildren(); 
 
     switch (hash) {
@@ -54,6 +55,15 @@ async function router() {
             app.appendChild(await renderProfile());
             break;
 
+        case '#archive':
+            if (!ApiService.getToken()) {
+                UIHelpers.showModal("Morate biti prijavljeni da biste pristupili svojoj arhivi.", "alert");
+                window.location.hash = '#login';
+                return;
+            }
+            app.appendChild(await renderFeed());
+            break;
+
         case '#logout':
             localStorage.removeItem('writer_token');
             UIHelpers.showModal("Uspešna odjava", "alert");
@@ -70,14 +80,15 @@ function updateNav() {
     nav.replaceChildren();
 
     const homeLink = createNavLink("#home", "Hronika");
-    const writeLink = createNavLink("#write", "Kreiraj priču");
     
-    nav.append(homeLink, writeLink);
+    nav.append(homeLink);
 
     if (ApiService.getToken()) {
+        const archiveLink = createNavLink("#archive", "Moja arhiva");
+        const writeLink = createNavLink("#write", "Kreiraj priču");
         const profileLink = createNavLink("#profile", "Moj Profil");
         const logoutLink = createNavLink("#logout", "Odjavi se");
-        nav.append(profileLink, logoutLink);
+        nav.append(archiveLink, writeLink, profileLink, logoutLink);
     } else {
         const loginLink = createNavLink("#login", "Prijavi se");
         nav.append(loginLink);
@@ -93,6 +104,4 @@ function createNavLink(hash, text) {
 }
 
 window.addEventListener('hashchange', router);
-
-updateNav();
-router();
+window.addEventListener('load', router);

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WritersApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2beae148932d467451e210b412b0fd30b0cbc11d")]
 [assembly: System.Reflection.AssemblyProductAttribute("WritersApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WritersApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

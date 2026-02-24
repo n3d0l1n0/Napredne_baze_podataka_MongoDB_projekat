@@ -20,7 +20,7 @@ namespace WritersApp.Services
             var client = new MongoClient(dbSettings.Value.ConnectionString);
             var database = client.GetDatabase(dbSettings.Value.DatabaseName);
             _usersCollection = database.GetCollection<User>(dbSettings.Value.UsersCollectionName);
-            _postsCollection = database.GetCollection<Post>("Posts");
+            _postsCollection = database.GetCollection<Post>(dbSettings.Value.PostsCollectionName);
         }
 
         public async Task<List<User>> GetAllAsync() =>

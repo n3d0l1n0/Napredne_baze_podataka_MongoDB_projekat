@@ -100,3 +100,4 @@ C:\Users\nstoj\Desktop\WritersApp\backend\obj\Debug\net9.0\refint\WritersApp.dll
 C:\Users\nstoj\Desktop\WritersApp\backend\obj\Debug\net9.0\WritersApp.pdb
 C:\Users\nstoj\Desktop\WritersApp\backend\obj\Debug\net9.0\WritersApp.genruntimeconfig.cache
 C:\Users\nstoj\Desktop\WritersApp\backend\obj\Debug\net9.0\ref\WritersApp.dll
+C:\Users\nstoj\Desktop\WritersApp\backend\obj\Debug\net9.0\WritersApp.sourcelink.json
