@@ -1,0 +1,361 @@
+:root {
+    --sepia: #704214;
+    --paper: #f4ecd8;
+    --ink: #2c1e11;
+    --wood: #3d2b1f;
+}
+
+body {
+    background-color: var(--wood);
+    color: var(--ink);
+    font-family: 'Crimson Text', serif;
+    margin: 0;
+}
+
+#app {
+    max-width: 900px;
+    margin: 20px auto;
+    background: var(--paper);
+    min-height: 80vh;
+    padding: 40px;
+    box-shadow: 0 0 50px rgba(0,0,0,0.5);
+    border-radius: 5px;
+}
+
+.papyrus-editor {
+    background: #fdf5e6;
+    background-image: url('https://www.transparenttextures.com/patterns/parchment.png');
+    border: 2px solid var(--sepia);
+    padding: 20px;
+    width: 100%;
+    min-height: 300px;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    box-sizing: border-box;
+    box-shadow: inset 0 0 10px rgba(112, 66, 20, 0.3);
+}
+
+button {
+    background: var(--sepia);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-family: 'Old Standard TT', serif;
+}
+
+button:hover {
+    background: var(--ink);
+}
+
+.rustic-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.rustic-form input {
+    background: #fff9eb;
+    border: 1px solid var(--sepia);
+    padding: 8px;
+    font-family: inherit;
+}
+
+.wax-seal-button {
+    margin-top: 10px;
+    border-radius: 50px;
+    padding: 15px;
+    font-weight: bold;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+}
+
+.post-card {
+    border-bottom: 2px solid var(--sepia);
+    padding: 20px 0;
+    margin-bottom: 20px;
+}
+
+.post-card h3 {
+    margin: 0 0 5px 0;
+    color: var(--sepia);
+    font-size: 1.8rem;
+}
+
+.post-actions button {
+    font-size: 0.9rem;
+    padding: 5px 10px;
+}
+
+#main-nav {
+    background: var(--sepia);
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+#main-nav a {
+    color: var(--paper);
+    text-decoration: none;
+    font-family: 'Old Standard TT', serif;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#main-nav a:hover {
+    color: #fff;
+    text-shadow: 0 0 5px rgba(255,255,255,0.5);
+}
+
+.comments-section {
+    margin-top: 15px;
+    padding-left: 20px;
+    border-left: 2px dashed var(--sepia);
+    background: rgba(112, 66, 20, 0.05);
+}
+
+.comment-item {
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    padding: 5px;
+    border-bottom: 1px solid rgba(112, 66, 20, 0.1);
+}
+
+.comment-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.comment-form input {
+    flex-grow: 1;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--sepia);
+    font-family: inherit;
+}
+
+.papyrus-scroll, .post-card {
+    background-color: #f4e8d3;
+    background-image: url('https://www.transparenttextures.com/patterns/aged-paper.png');
+    padding: 40px;
+    margin: 20px auto;
+    border: 1px solid #c2a878;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.3), inset 0 0 40px rgba(112, 66, 20, 0.1);
+    border-radius: 3px;
+    max-width: 800px;
+    position: relative;
+}
+
+.papyrus-scroll::before, .post-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    box-shadow: inset 0 0 20px rgba(139, 69, 19, 0.2);
+    pointer-events: none;
+}
+
+.rustic-title-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--sepia);
+    font-size: 2.5rem;
+    font-family: 'Crimson Text', serif;
+    color: var(--ink);
+    margin-bottom: 20px;
+    outline: none;
+    text-align: center;
+}
+
+.rustic-textarea {
+    width: 100%;
+    min-height: 400px;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 1.25rem;
+    line-height: 1.8;
+    font-family: 'Crimson Text', serif;
+    color: var(--ink);
+    resize: vertical;
+    margin-top: 15px;
+}
+
+.post-content {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    white-space: pre-wrap; 
+    text-align: justify;
+    margin-bottom: 30px;
+}
+
+.filter-section {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 30px;
+    height: 42px; 
+}
+
+.rustic-select-small, .rustic-btn-small {
+    box-sizing: border-box;
+    height: 100%;
+    margin: 0; 
+    font-size: 1.1rem;
+    font-family: 'Old Standard TT', serif;
+    border-radius: 3px;
+}
+
+.rustic-select, .rustic-select-small {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23704214%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px top 50%;
+    background-size: 12px auto;
+    font-family: 'Old Standard TT', serif;
+    color: var(--ink);
+    cursor: pointer;
+    outline: none;
+}
+
+.rustic-select {
+    width: 100%;
+    margin-bottom: 25px;
+    background-color: transparent;
+    border: none;
+    border-bottom: 2px solid var(--sepia);
+    font-size: 1.4rem;
+    padding: 10px 30px 10px 5px;
+    transition: border-color 0.3s ease;
+}
+
+.rustic-select:focus {
+    border-bottom: 2px solid var(--ink);
+}
+
+.rustic-select-small {
+    background-color: rgba(255, 255, 255, 0.4);
+    border: 1px solid var(--sepia);
+    padding: 0 30px 0 15px;
+}
+
+.rustic-select option, .rustic-select-small option {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-size: 1.1rem;
+    padding: 10px;
+}
+
+.rustic-btn-small {
+    background: var(--sepia);
+    color: #fff;
+    border: none;
+    padding: 0 20px;
+    cursor: pointer;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+
+.rustic-btn-small:hover {
+    background: var(--ink);
+}
+
+#rustic-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(44, 30, 17, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.rustic-modal {
+    max-width: 400px;
+    padding: 30px;
+    text-align: center;
+    border: 2px solid var(--sepia);
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.rustic-input-small {
+    background: transparent;
+    border: none;
+    border-bottom: 1px dashed var(--sepia); 
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 5px 0;
+    outline: none;
+    transition: border-bottom 0.3s ease;
+}
+
+.rustic-input-small:focus {
+    border-bottom: 1px solid var(--ink); 
+}
+
+.post-content.truncated {
+    display: -webkit-box;
+    -webkit-line-clamp: 4; 
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    cursor: pointer;
+    margin-bottom: 5px; 
+    transition: opacity 0.2s;
+}
+
+.post-content.truncated:hover {
+    opacity: 0.8; 
+}
+
+.read-more-hint {
+    color: var(--sepia);
+    font-style: italic;
+    font-size: 0.95rem;
+    cursor: pointer;
+    margin-bottom: 30px;
+    display: inline-block;
+}
+
+.read-more-hint:hover {
+    text-decoration: underline;
+}
+
+.rustic-select-small {
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px dashed var(--sepia);
+    color: var(--ink);
+    font-family: 'Crimson Text', serif;
+    font-size: 1.1rem;
+    padding: 5px;
+    cursor: pointer;
+    outline: none;
+    appearance: none; 
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23704214%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.7rem top 50%;
+    background-size: 0.65rem auto;
+    padding-right: 2rem;
+}
+
+.rustic-select-small option {
+    background-color: #f4ecd8;
+    color: var(--ink);
+}
